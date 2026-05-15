@@ -34,10 +34,17 @@ export default function SimulatorPage() {
   const [diskSize, setDiskSize] = useState(200);
   const [head, setHead] = useState(53);
   const [queueInput, setQueueInput] = useState("98, 183, 37, 122, 14, 124, 65, 67");
+  const [direction, setDirection] = useState<"left" | "right">("right");
 
   const [activeAlgos, setActiveAlgos] = useState<Set<string>>(new Set(ALGORITHMS.map((a) => a.id)));
   const [activeTab, setActiveTab] = useState<"movement" | "comparison">("movement");
   const [results, setResults] = useState<Record<string, AlgorithmOutput> | null>(null);
+
+  const randomizeQueue = () => {
+    const numRequests = Math.floor(Math.random() * 8) + 5; // 5 to 12 requests
+    const newQueue = Array.from({ length: numRequests }, () => Math.floor(Math.random() * diskSize));
+    setQueueInput(newQueue.join(", "));
+  };
 
   const toggleAlgo = (id: string) => {
     const newSet = new Set(activeAlgos);
@@ -52,7 +59,7 @@ export default function SimulatorPage() {
       .map((s) => parseInt(s.trim(), 10))
       .filter((n) => !isNaN(n));
 
-    const input = { diskSize, head, queue };
+    const input = { diskSize, head, queue, direction };
 
     setResults({
       fcfs: fcfs(input),
@@ -114,24 +121,50 @@ export default function SimulatorPage() {
         <Card data-gsap="fade-up">
           <h2 className="font-syne text-[14px] font-semibold text-accent-cyan mb-4">DISK PARAMETERS</h2>
           <div className="space-y-4">
-            <div>
-              <label className="block text-[12px] text-tertiary font-syne mb-1">Total Disk Size</label>
-              <Input
-                type="number"
-                value={diskSize}
-                onChange={(e) => setDiskSize(parseInt(e.target.value) || 0)}
-              />
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <label className="block text-[12px] text-tertiary font-syne mb-1">Disk Size</label>
+                <Input
+                  type="number"
+                  value={diskSize}
+                  onChange={(e) => setDiskSize(parseInt(e.target.value) || 0)}
+                />
+              </div>
+              <div>
+                <label className="block text-[12px] text-tertiary font-syne mb-1">Init Head</label>
+                <Input
+                  type="number"
+                  value={head}
+                  onChange={(e) => setHead(parseInt(e.target.value) || 0)}
+                />
+              </div>
             </div>
+
             <div>
-              <label className="block text-[12px] text-tertiary font-syne mb-1">Initial Head Position</label>
-              <Input
-                type="number"
-                value={head}
-                onChange={(e) => setHead(parseInt(e.target.value) || 0)}
-              />
+              <label className="block text-[12px] text-tertiary font-syne mb-1">Direction (SCAN/LOOK)</label>
+              <div className="flex bg-void border border-dim rounded-sm overflow-hidden p-1">
+                <button
+                  className={cn("flex-1 text-[12px] py-1.5 font-mono transition-colors rounded-sm", direction === "left" ? "bg-accent-cyan/20 text-accent-cyan" : "text-tertiary hover:text-secondary")}
+                  onClick={() => setDirection("left")}
+                >
+                  LEFT
+                </button>
+                <button
+                  className={cn("flex-1 text-[12px] py-1.5 font-mono transition-colors rounded-sm", direction === "right" ? "bg-accent-cyan/20 text-accent-cyan" : "text-tertiary hover:text-secondary")}
+                  onClick={() => setDirection("right")}
+                >
+                  RIGHT
+                </button>
+              </div>
             </div>
+
             <div>
-              <label className="block text-[12px] text-tertiary font-syne mb-1">Request Queue</label>
+              <div className="flex justify-between items-center mb-1">
+                <label className="block text-[12px] text-tertiary font-syne">Request Queue</label>
+                <button onClick={randomizeQueue} className="text-[11px] font-mono text-accent-cyan hover:text-accent-amber transition-colors">
+                  [RANDOMIZE]
+                </button>
+              </div>
               <Input
                 value={queueInput}
                 onChange={(e) => setQueueInput(e.target.value)}
