@@ -33,6 +33,7 @@ const ALGORITHMS = [
 export default function SimulatorPage() {
   const [diskSize, setDiskSize] = useState(200);
   const [head, setHead] = useState(53);
+  const [seekRate, setSeekRate] = useState(5);
   const [queueInput, setQueueInput] = useState("98, 183, 37, 122, 14, 124, 65, 67");
   const [direction, setDirection] = useState<"left" | "right">("right");
 
@@ -121,7 +122,7 @@ export default function SimulatorPage() {
         <Card data-gsap="fade-up">
           <h2 className="font-syne text-[14px] font-semibold text-accent-cyan mb-4">DISK PARAMETERS</h2>
           <div className="space-y-4">
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-3 gap-4">
               <div>
                 <label className="block text-[12px] text-tertiary font-syne mb-1">Disk Size</label>
                 <Input
@@ -136,6 +137,14 @@ export default function SimulatorPage() {
                   type="number"
                   value={head}
                   onChange={(e) => setHead(parseInt(e.target.value) || 0)}
+                />
+              </div>
+              <div>
+                <label className="block text-[12px] text-tertiary font-syne mb-1">Seek Rate (ms)</label>
+                <Input
+                  type="number"
+                  value={seekRate}
+                  onChange={(e) => setSeekRate(parseInt(e.target.value) || 0)}
                 />
               </div>
             </div>
@@ -208,16 +217,17 @@ export default function SimulatorPage() {
           <Card data-gsap="fade-up">
             <h2 className="font-syne text-[14px] font-semibold text-accent-cyan mb-4">RESULTS SUMMARY</h2>
             <div className="space-y-2">
-              <div className="grid grid-cols-[1fr_auto_auto] gap-4 text-[11px] text-tertiary font-mono mb-2 pb-2 border-b border-dim">
+              <div className="grid grid-cols-[1fr_auto_auto_auto] gap-4 text-[11px] text-tertiary font-mono mb-2 pb-2 border-b border-dim">
                 <div>Algorithm</div>
-                <div>Total Seek</div>
+                <div>Head Movement</div>
+                <div>Seek Time (ms)</div>
                 <div>Rank</div>
               </div>
               {rankedResults.map((algo, idx) => (
                 <div
                   key={algo.id}
                   className={cn(
-                    "grid grid-cols-[1fr_auto_auto] gap-4 items-center text-[13px] py-1",
+                    "grid grid-cols-[1fr_auto_auto_auto] gap-4 items-center text-[13px] py-1",
                     idx === 0 && "border-l-[3px] border-accent-cyan pl-2 -ml-2"
                   )}
                 >
@@ -229,6 +239,7 @@ export default function SimulatorPage() {
                     {algo.name}
                   </div>
                   <div className="font-code text-primary">{algo.totalSeekTime}</div>
+                  <div className="font-code text-accent-amber">{algo.totalSeekTime * seekRate}</div>
                   <div className="text-tertiary font-mono">#{idx + 1}</div>
                 </div>
               ))}
