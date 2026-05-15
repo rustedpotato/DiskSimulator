@@ -47,12 +47,13 @@ export function sstf({ head, queue }: AlgorithmInput): AlgorithmOutput {
 }
 
 export function scan({ diskSize, head, queue, direction = 'right' }: AlgorithmInput): AlgorithmOutput {
-  const path = [head];
+  const atHead = queue.filter((q) => q === head);
+  const left = queue.filter((q) => q < head).sort((a, b) => a - b);
+  const right = queue.filter((q) => q > head).sort((a, b) => a - b);
+
+  const path = [head, ...atHead];
   let totalSeekTime = 0;
   let current = head;
-
-  const left = queue.filter((q) => q < head).sort((a, b) => a - b);
-  const right = queue.filter((q) => q >= head).sort((a, b) => a - b);
 
   if (direction === 'right') {
     for (const q of right) {
@@ -94,12 +95,13 @@ export function scan({ diskSize, head, queue, direction = 'right' }: AlgorithmIn
 }
 
 export function cscan({ diskSize, head, queue, direction = 'right' }: AlgorithmInput): AlgorithmOutput {
-  const path = [head];
+  const atHead = queue.filter((q) => q === head);
+  const left = queue.filter((q) => q < head).sort((a, b) => a - b);
+  const right = queue.filter((q) => q > head).sort((a, b) => a - b);
+
+  const path = [head, ...atHead];
   let totalSeekTime = 0;
   let current = head;
-
-  const left = queue.filter((q) => q < head).sort((a, b) => a - b);
-  const right = queue.filter((q) => q >= head).sort((a, b) => a - b);
 
   if (direction === 'right') {
     for (const q of right) {
@@ -147,12 +149,13 @@ export function cscan({ diskSize, head, queue, direction = 'right' }: AlgorithmI
 }
 
 export function look({ head, queue, direction = 'right' }: AlgorithmInput): AlgorithmOutput {
-  const path = [head];
+  const atHead = queue.filter((q) => q === head);
+  const left = queue.filter((q) => q < head).sort((a, b) => a - b);
+  const right = queue.filter((q) => q > head).sort((a, b) => a - b);
+
+  const path = [head, ...atHead];
   let totalSeekTime = 0;
   let current = head;
-
-  const left = queue.filter((q) => q < head).sort((a, b) => a - b);
-  const right = queue.filter((q) => q >= head).sort((a, b) => a - b);
 
   if (direction === 'right') {
     for (const q of right) {
@@ -186,12 +189,13 @@ export function look({ head, queue, direction = 'right' }: AlgorithmInput): Algo
 }
 
 export function clook({ head, queue, direction = 'right' }: AlgorithmInput): AlgorithmOutput {
-  const path = [head];
+  const atHead = queue.filter((q) => q === head);
+  const left = queue.filter((q) => q < head).sort((a, b) => a - b);
+  const right = queue.filter((q) => q > head).sort((a, b) => a - b);
+
+  const path = [head, ...atHead];
   let totalSeekTime = 0;
   let current = head;
-
-  const left = queue.filter((q) => q < head).sort((a, b) => a - b);
-  const right = queue.filter((q) => q >= head).sort((a, b) => a - b);
 
   if (direction === 'right') {
     for (const q of right) {
