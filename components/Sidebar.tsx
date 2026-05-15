@@ -73,6 +73,21 @@ export default function Sidebar() {
           </Link>
         </div>
 
+        <div className="px-4 py-6 border-b border-dim relative z-10">
+          <Link
+            href="/simulator"
+            className={cn(
+              "font-syne text-[13px] font-bold py-3 px-4 flex items-center justify-center gap-2 rounded-md transition-all duration-300 relative overflow-hidden group",
+              pathname === "/simulator"
+                ? "bg-accent-cyan text-void shadow-[0_0_20px_rgba(0,255,200,0.4)]"
+                : "bg-surface border border-accent-cyan text-accent-cyan hover:bg-accent-cyan hover:text-void hover:scale-[1.02] hover:shadow-[0_0_20px_rgba(0,255,200,0.4)]"
+            )}
+          >
+            <Play size={14} className={cn("transition-colors duration-300", pathname === "/simulator" ? "text-void" : "text-accent-cyan group-hover:text-void")} />
+            RUN SIMULATOR
+          </Link>
+        </div>
+
         <nav className="flex-1 overflow-y-auto py-6 px-4 space-y-1 relative z-10">
           <div className="text-[10px] font-mono text-tertiary mb-3 px-4 tracking-widest">EXPERIMENTS</div>
           {EXPERIMENTS.map((exp) => {
@@ -97,20 +112,6 @@ export default function Sidebar() {
           })}
         </nav>
 
-        <div className="p-4 border-t border-dim relative z-10">
-          <Link
-            href="/simulator"
-            className={cn(
-              "font-syne text-[13px] py-3 px-4 flex items-center gap-3 transition-colors rounded-sm group",
-              pathname === "/simulator"
-                ? "text-primary border-l-2 border-accent-cyan bg-accent-cyan/5"
-                : "text-tertiary hover:text-secondary border-l-2 border-transparent hover:border-dim"
-            )}
-          >
-            <Play size={14} className={pathname === "/simulator" ? "text-accent-cyan" : "text-tertiary group-hover:text-secondary"} />
-            Run Simulator
-          </Link>
-        </div>
       </aside>
       
       {/* Mobile backdrop */}
