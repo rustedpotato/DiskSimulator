@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-void: var(--bg-void);
+  --color-surface: var(--bg-surface);
+  --color-elevated: var(--bg-elevated);
+  --color-grid: var(--bg-grid);
+
+  --color-accent-cyan: var(--accent-cyan);
+  --color-accent-amber: var(--accent-amber);
+  --color-accent-red: var(--accent-red);
+  --color-accent-purple: var(--accent-purple);
+
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-tertiary: var(--text-tertiary);
+  --color-text-mono: var(--text-mono);
+
+  --color-border-dim: var(--border-dim);
+  --color-border-glow: var(--border-glow);
+
+  --color-chart-fcfs: var(--chart-fcfs);
+  --color-chart-sstf: var(--chart-sstf);
+  --color-chart-scan: var(--chart-scan);
+  --color-chart-cscan: var(--chart-cscan);
+  --color-chart-look: var(--chart-look);
+  --color-chart-clook: var(--chart-clook);
+  
+  --font-mono: var(--font-space-mono);
+  --font-sans: var(--font-ibm-plex);
+  --font-syne: var(--font-syne);
+  --font-code: var(--font-jetbrains-mono);
+}
+
+:root {
+  --bg-void: #080A0F;
+  --bg-surface: #0D1117;
+  --bg-elevated: #161B22;
+  --bg-grid: #0F1318;
+
+  --accent-cyan: #00FFC8;
+  --accent-amber: #FFB800;
+  --accent-red: #FF3B5C;
+  --accent-purple: #7B5EA7;
+
+  --text-primary: #E8EDF5;
+  --text-secondary: #8892A4;
+  --text-tertiary: #4A5568;
+  --text-mono: #00FFC8;
+
+  --border-dim: #1E2530;
+  --border-glow: rgba(0, 255, 200, 0.25);
+
+  --chart-fcfs: #00FFC8;
+  --chart-sstf: #FFB800;
+  --chart-scan: #FF3B5C;
+  --chart-cscan: #7B5EA7;
+  --chart-look: #00B4FF;
+  --chart-clook: #FF6B35;
+}
+
+body {
+  background-color: var(--bg-void);
+  color: var(--text-primary);
+  font-family: var(--font-ibm-plex), sans-serif;
+  position: relative;
+  min-height: 100vh;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background-image: radial-gradient(circle, var(--text-secondary) 1px, transparent 1px);
+  background-size: 40px 40px;
+  opacity: 0.02;
+  z-index: 0;
+}
+
+.font-mono {
+  font-family: var(--font-space-mono), monospace;
+}
+
+.font-code {
+  font-family: var(--font-jetbrains-mono), monospace;
+}
+
+.font-syne {
+  font-family: var(--font-syne), sans-serif;
+}
+
+@keyframes ticker {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-ticker {
+  animation: ticker 20s linear infinite;
+}
+
+@keyframes pulse-slow {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 4s ease-in-out infinite;
+}
