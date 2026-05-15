@@ -44,7 +44,7 @@ export default function Home() {
             </div>
             
             <h1 className="font-mono text-[40px] lg:text-[56px] font-bold text-primary leading-[1.1] mb-6">
-              DISK SIM OS
+              VISUAL DISK
             </h1>
             
             <p className="font-sans text-[18px] text-secondary leading-relaxed max-w-[480px] mb-10">

@@ -69,7 +69,7 @@ export default function Sidebar() {
             <Terminal size={16} />
           </div>
           <Link href="/" className="font-mono font-bold text-[14px] text-primary tracking-wider hover:text-accent-cyan transition-colors">
-            DISK SIM OS
+            VISUAL DISK
           </Link>
         </div>
 

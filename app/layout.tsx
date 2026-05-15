@@ -29,8 +29,8 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "DiskSim OS — Disk Scheduling Visualizer",
-  description: "Operating Systems Laboratory - Disk Scheduling Algorithms Visualizer",
+  title: "Visual DISK — Disk Scheduling Visualizer",
+  description: "Interactive visualization of OS disk scheduling algorithms and seek times.",
 };
 
 export default function RootLayout({
